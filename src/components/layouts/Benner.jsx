@@ -19,19 +19,19 @@ import PlayBtn from "/src/assets/playBtn.png";
 // Topproduct (image LEFT, info RIGHT)
 const Topproduct = ({ productImg, productTitle, productDesription, productPrice }) => {
   return (
-    <div className="mt-10 md:mt-20 lg:mt-35 px-4 md:px-8 lg:py-3 border-2 border-white/10 rounded-[60px] md:rounded-[100px] lg:rounded-[151px] bg-white/5 backdrop-blur-md relative">
-      <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-0">
+    <div className="mt-10 md:mt-20 lg:mt-35 px-4 md:px-8 py-6 lg:py-8 border-2 border-white/10 rounded-[60px] md:rounded-[100px] lg:rounded-[151px] bg-white/5 backdrop-blur-md">
+      <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-6">
         {/* Image */}
-        <div className="w-full md:w-[300px] lg:w-[500px] flex justify-center md:block">
+        <div className="w-full flex justify-center">
           <Images
             imgSrc={productImg}
-            className={"md:absolute md:bottom-5 md:left-5 w-48 md:w-64 lg:w-auto "}
+            className={"w-full max-w-[280px] aspect-square object-contain mx-auto"}
           />
         </div>
         {/* Info */}
-        <div className="py-8  md:py-14 lg:py-21 lg:pl-[180px] flex-1  md:text-left">
+        <div className="py-4 md:py-8 text-center md:text-left">
           <h4 className="text-2xl md:text-3xl lg:text-[38px] font-semibold">{productTitle}</h4>
-          <p className="text-base md:text-lg lg:text-[20px]   py-4 md:py-6 ">
+          <p className="text-base md:text-lg lg:text-[20px] py-4 md:py-6">
             {productDesription}
           </p>
           <p className="text-2xl md:text-3xl lg:text-[38px] font-semibold pb-4 md:pb-6">{productPrice}</p>
@@ -51,10 +51,10 @@ const Topproduct = ({ productImg, productTitle, productDesription, productPrice 
 // Buttomproduct (info LEFT, image RIGHT)
 const Buttomproduct = ({ productImg, productTitle, productDesription, productPrice }) => {
   return (
-    <div className="mt-10 md:mt-20 lg:mt-50 px-4 md:px-14 lg:px-28 border-2 border-white/10 p-6 md:p-8 rounded-[60px] md:rounded-[100px] lg:rounded-[151px] bg-white/5 backdrop-blur-md relative">
-      <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-6 md:gap-0">
+    <div className="mt-10 md:mt-20 lg:mt-50 px-4 md:px-14 lg:px-28 border-2 border-white/10 p-6 md:p-8 rounded-[60px] md:rounded-[100px] lg:rounded-[151px] bg-white/5 backdrop-blur-md">
+      <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-6">
         {/* Info */}
-        <div className="py-6 md:py-10 lg:py-15 text-center md:text-left">
+        <div className="py-6 md:py-10 lg:py-15 text-center md:text-left order-2 md:order-1">
           <h4 className="text-2xl md:text-3xl lg:text-[38px] font-semibold">{productTitle}</h4>
           <p className="text-base md:text-lg lg:text-[20px] w-full max-w-[700px] py-4 md:py-6 mx-auto md:mx-0">
             {productDesription}
@@ -68,10 +68,10 @@ const Buttomproduct = ({ productImg, productTitle, productDesription, productPri
           </div>
         </div>
         {/* Image */}
-        <div className="w-full md:w-[280px] lg:w-[350px] flex justify-center md:block">
+        <div className="w-full flex justify-center order-1 md:order-2">
           <Images
             imgSrc={productImg}
-            className={"md:absolute md:bottom-5 md:right-20 w-48 md:w-64 lg:w-auto object-contain"}
+            className={"w-full max-w-[280px] aspect-square object-contain mx-auto"}
           />
         </div>
       </div>
@@ -155,10 +155,10 @@ const Benner = () => {
           </div>
 
           {/* Hero Cards  */}
-          <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-10 md:mb-20 mt-16 md:mt-28 lg:mt-40 gap-8 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-end mb-10 md:mb-20 mt-16 md:mt-28 lg:mt-40 gap-8 md:gap-6">
 
             {/* Review Card */}
-            <div className="w-full md:w-[409px] border-2 border-white/10 py-8 md:py-11 px-6 md:px-9 rounded-[35px] md:rounded-[45px] bg-white/5 backdrop-blur-md shrink-0">
+            <div className="w-full border-2 border-white/10 py-8 md:py-11 px-6 md:px-9 rounded-[35px] md:rounded-[45px] bg-white/5 backdrop-blur-md">
               <div className="flex items-center gap-x-5 md:gap-x-7 pb-5 md:pb-7">
                 <Images
                   imgSrc={ReveiwOne}
@@ -176,12 +176,12 @@ const Benner = () => {
             </div>
 
             {/* Calathea Product Card */}
-            <div className=" py-20 lg:py-0 w-full md:w-[370px] shrink-0">
-              <Blurdiv className={"pt-40 md:pt-56"}>
-                <div className="pl-5 md:pl-8 relative">
+            <div className="w-full sm:col-span-1 lg:col-start-3">
+              <Blurdiv className={"p-6 md:p-8"}>
+                <div className="flex flex-col">
                   <Images
                     imgSrc={currentHeroProduct.productImg}
-                    className={"absolute bottom-45 md:bottom-52 right-2 md:right-4 w-full object-contain"}
+                    className={"w-full max-w-[240px] aspect-square object-contain mx-auto mb-4"}
                   />
                   <p className="text-lg md:text-2xl font-light opacity-75">
                     {currentHeroProduct.productSubtitle}

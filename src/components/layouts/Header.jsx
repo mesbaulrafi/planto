@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Images from "../Images";
 import Logo from "/src/assets/Logo.png";
 import Container from "../Container";
@@ -10,6 +10,7 @@ import { BsListNested } from "react-icons/bs";
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef(null);
 
   // Scroll detect
   useEffect(() => {
@@ -20,6 +21,30 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close mobile menu on outside click or Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleClickOutside = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Plants Type", path: "/PlantsType" },
@@ -29,6 +54,7 @@ const Header = () => {
 
   return (
     <header
+      ref={headerRef}
       className={`py-2.5 fixed w-full z-50 transition-all duration-500
         ${scrolled ? "bg-[#28351eeb] backdrop-blur-md shadow-lg rounded-2xl mt-2" : "bg-transparent"}
       `}
@@ -70,8 +96,10 @@ const Header = () => {
 
             {/* Mobile Toggle */}
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden text-white text-3xl font-bold hover:text-emerald-300 transition-all z-50"
+              aria-label="Toggle mobile menu"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-white text-3xl font-bold hover:text-emerald-300 transition-all z-50"
             >
               <BsListNested />
             </button>
@@ -82,7 +110,7 @@ const Header = () => {
         <div
           className={`
             fixed top-21 left-0 h-[400px] rounded-2xl w-full bg-[#082505e9] flex flex-col items-center justify-center gap-y-8 transition-all duration-500 lg:hidden
-            ${isOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"}
+            ${isOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"}
           `}
         >
           <ul className="text-center flex flex-col gap-y-6">
@@ -91,15 +119,29 @@ const Header = () => {
                 <Link
                   to={link.path}
                   onClick={() => setIsOpen(false)}
-                  className="text-2xl font-semibold text-white hover:text-emerald-400 block p-2"
+                  className="text-2xl font-semibold text-white hover:text-emerald-400 min-w-[44px] min-h-[44px] flex items-center justify-center p-2"
                 >
                   {link.name}
                 </Link>
               </li>
             ))}
             <div className="flex gap-x-10 justify-center mt-6 text-white text-3xl">
-              <CiSearch onClick={() => setIsOpen(false)} />
-              <IoBagHandleOutline onClick={() => setIsOpen(false)} />
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Search"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center"
+              >
+                <CiSearch />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Bag"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center"
+              >
+                <IoBagHandleOutline />
+              </button>
             </div>
           </ul>
         </div>

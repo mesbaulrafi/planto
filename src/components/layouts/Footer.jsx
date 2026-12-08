@@ -31,7 +31,7 @@ const Footer = () => {
               <Link to={'/'}><li className='text-lg md:text-2xl text-white pb-5 md:pb-6.5'>Home</li></Link>
               <Link to={'/plantsType'}><li className='text-lg md:text-2xl text-white pb-5 md:pb-6.5'>Type's Of plant's</li></Link>
               <Link to={'/contact'}><li className='text-lg md:text-2xl text-white pb-5 md:pb-6.5'>Contact</li></Link>
-              <Link to={'/Privacy'}><li className='text-lg md:text-2xl text-white'>Privacy</li></Link>
+              <Link to={'/privacy'}><li className='text-lg md:text-2xl text-white'>Privacy</li></Link>
             </ul>
           </div>
 

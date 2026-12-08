@@ -1,27 +1,38 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
-import RootLayouts from "./components/layouts/RootLayouts";
+import RootLayouts from "./layouts/RootLayouts";
 import { Route, Routes } from "react-router-dom";
-import Home from "./components/pages/Home";
-import About from "./components/pages/About";
-import Error from "./components/pages/Error";
-import PlantsType from "./components/pages/PlantsType";
-import Contact from "./components/pages/Contact";
-import More from "./components/pages/More";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Error from "./pages/Error";
+import PlantsType from "./pages/PlantsType";
+import Contact from "./pages/Contact";
+import More from "./pages/More";
+import Privacy from "./pages/Privacy";
+import ProductDetails from "./pages/ProductDetails";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Login from "./pages/Login";
+import Account from "./pages/Account";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <>
       <Routes>
         <Route path="/" element={<RootLayouts />}>
           <Route index element={<Home />} />
+          <Route path="/plants-type" element={<PlantsType />} />
           <Route path="/plantsType" element={<PlantsType />} />
+          <Route path="/about" element={<About />} />
           <Route path="/more" element={<More />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/account" element={<Account />} />
+          <Route path="/admin" element={<AdminDashboard />} />
           <Route path="*" element={<Error />} />
         </Route>
       </Routes>
