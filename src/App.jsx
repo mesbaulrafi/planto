@@ -1,42 +1,78 @@
+import { lazy, Suspense } from "react";
 import "./App.css";
 import RootLayouts from "./layouts/RootLayouts";
+import AdminLayout from "./layouts/AdminLayout";
 import { Route, Routes } from "react-router-dom";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Error from "./pages/Error";
-import PlantsType from "./pages/PlantsType";
-import Contact from "./pages/Contact";
-import More from "./pages/More";
-import Privacy from "./pages/Privacy";
-import ProductDetails from "./pages/ProductDetails";
-import Cart from "./pages/Cart";
-import Checkout from "./pages/Checkout";
-import Login from "./pages/Login";
-import Account from "./pages/Account";
-import AdminDashboard from "./pages/AdminDashboard";
+import Loader from "./components/Loader";
+import ProtectedAdminRoute from "./components/ProtectedAdminRoute";
+import { CartProvider } from "./context/CartContext";
+import { AuthProvider } from "./context/AuthContext";
+import { StoreProvider } from "./context/StoreContext";
+import { ToastProvider } from "./context/ToastContext";
+
+const lazyLoad = (component) => {
+  return lazy(() => {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(component());
+      }, 2000);
+    });
+  });
+};
+
+const Home = lazyLoad(() => import("./pages/Home"));
+const About = lazyLoad(() => import("./pages/About"));
+const Error = lazyLoad(() => import("./pages/Error"));
+const PlantsType = lazyLoad(() => import("./pages/PlantsType"));
+const Contact = lazyLoad(() => import("./pages/Contact"));
+const More = lazyLoad(() => import("./pages/More"));
+const Privacy = lazyLoad(() => import("./pages/Privacy"));
+const ProductDetails = lazyLoad(() => import("./pages/ProductDetails"));
+const Cart = lazyLoad(() => import("./pages/Cart"));
+const Checkout = lazyLoad(() => import("./pages/Checkout"));
+const Login = lazyLoad(() => import("./pages/Login"));
+const Account = lazyLoad(() => import("./pages/Account"));
+const AdminDashboard = lazyLoad(() => import("./pages/AdminDashboard"));
 
 function App() {
   return (
-    <>
-      <Routes>
-        <Route path="/" element={<RootLayouts />}>
-          <Route index element={<Home />} />
-          <Route path="/plants-type" element={<PlantsType />} />
-          <Route path="/plantsType" element={<PlantsType />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/more" element={<More />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/product/:id" element={<ProductDetails />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/account" element={<Account />} />
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="*" element={<Error />} />
-        </Route>
-      </Routes>
-    </>
+    <ToastProvider>
+      <StoreProvider>
+        <AuthProvider>
+          <CartProvider>
+            <Suspense fallback={<Loader />}>
+              <Routes>
+                <Route path="/" element={<RootLayouts />}>
+                  <Route index element={<Home />} />
+                  <Route path="plants-type" element={<PlantsType />} />
+                  <Route path="plantsType" element={<PlantsType />} />
+                  <Route path="more" element={<More />} />
+                  <Route path="contact" element={<Contact />} />
+                  <Route path="about" element={<About />} />
+                  <Route path="privacy" element={<Privacy />} />
+                  <Route path="product/:id" element={<ProductDetails />} />
+                  <Route path="cart" element={<Cart />} />
+                  <Route path="checkout" element={<Checkout />} />
+                  <Route path="login" element={<Login />} />
+                  <Route path="account" element={<Account />} />
+                  <Route path="*" element={<Error />} />
+                </Route>
+                <Route
+                  path="/admin"
+                  element={
+                    <ProtectedAdminRoute>
+                      <AdminLayout />
+                    </ProtectedAdminRoute>
+                  }
+                >
+                  <Route index element={<AdminDashboard />} />
+                </Route>
+              </Routes>
+            </Suspense>
+          </CartProvider>
+        </AuthProvider>
+      </StoreProvider>
+    </ToastProvider>
   );
 }
 
