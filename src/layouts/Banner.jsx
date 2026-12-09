@@ -9,9 +9,9 @@ import Images from "../components/Images";
 import Blurdiv from "../components/Blurdiv";
 
 import ReveiwOne from "/src/assets/reviewImg1.png";
-import Tree1 from "/src/assets/tree1.png";
-import Tree2 from "/src/assets/tree2.png";
-import Tree3 from "/src/assets/tree3.png";
+import Tree1 from "/src/assets/tree1.webp";
+import Tree2 from "/src/assets/tree2.webp";
+import Tree3 from "/src/assets/tree3.webp";
 import Start from "/src/assets/Start.png";
 import PlayBtn from "/src/assets/playBtn.png";
 
@@ -19,27 +19,31 @@ import PlayBtn from "/src/assets/playBtn.png";
 // Topproduct (image LEFT, info RIGHT)
 const Topproduct = ({ productImg, productTitle, productDesription, productPrice }) => {
   return (
-    <div className="mt-10 md:mt-20 lg:mt-35 px-4 md:px-8 py-6 lg:py-8 border-2 border-white/10 rounded-[60px] md:rounded-[100px] lg:rounded-[151px] bg-white/5 backdrop-blur-md">
-      <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-6">
+    <div className="mt-20 md:mt-28 lg:mt-36 px-6 md:px-10 py-6 md:py-8 border border-white/15 rounded-[45px] md:rounded-[90px] lg:rounded-[151px] bg-white/[0.04] backdrop-blur-md">
+      <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-6 md:gap-10">
         {/* Image */}
-        <div className="w-full flex justify-center">
+        <div className="w-full flex justify-center -mt-20 md:-mt-28">
           <Images
             imgSrc={productImg}
-            className={"w-full max-w-[280px] aspect-square object-contain mx-auto"}
+            className={"w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-contain mx-auto drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]"}
           />
         </div>
         {/* Info */}
-        <div className="py-4 md:py-8 text-center md:text-left">
-          <h4 className="text-2xl md:text-3xl lg:text-[38px] font-semibold">{productTitle}</h4>
-          <p className="text-base md:text-lg lg:text-[20px] py-4 md:py-6">
+        <div className="py-4 md:py-6 text-center md:text-left">
+          <h4 className="text-2xl md:text-3xl lg:text-[38px] font-semibold text-white">{productTitle}</h4>
+          <p className="text-base md:text-lg lg:text-[20px] text-white/75 py-4 md:py-6 leading-relaxed">
             {productDesription}
           </p>
-          <p className="text-2xl md:text-3xl lg:text-[38px] font-semibold pb-4 md:pb-6">{productPrice}</p>
-          <div className="flex gap-x-5 md:gap-x-8 justify-center md:justify-start">
+          <p className="text-2xl md:text-3xl lg:text-[38px] font-semibold text-white pb-4 md:pb-6">{productPrice}</p>
+          <div className="flex items-center gap-x-4 md:gap-x-6 justify-center md:justify-start">
             <Button btnText={"Explore"} />
-            <div className="border-2 p-3 md:p-3.5 rounded-xl cursor-pointer">
-              <IoBagHandleSharp />
-            </div>
+            <button
+              type="button"
+              aria-label="Add to bag"
+              className="border border-white/70 w-12 h-12 rounded-xl flex items-center justify-center text-white hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <IoBagHandleSharp className="text-xl" />
+            </button>
           </div>
         </div>
       </div>
@@ -51,27 +55,31 @@ const Topproduct = ({ productImg, productTitle, productDesription, productPrice 
 // Buttomproduct (info LEFT, image RIGHT)
 const Buttomproduct = ({ productImg, productTitle, productDesription, productPrice }) => {
   return (
-    <div className="mt-10 md:mt-20 lg:mt-50 px-4 md:px-14 lg:px-28 border-2 border-white/10 p-6 md:p-8 rounded-[60px] md:rounded-[100px] lg:rounded-[151px] bg-white/5 backdrop-blur-md">
-      <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-6">
+    <div className="mt-20 md:mt-28 lg:mt-36 px-6 md:px-12 lg:px-20 py-6 md:py-8 border border-white/15 rounded-[45px] md:rounded-[90px] lg:rounded-[151px] bg-white/[0.04] backdrop-blur-md">
+      <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-6 md:gap-10">
         {/* Info */}
-        <div className="py-6 md:py-10 lg:py-15 text-center md:text-left order-2 md:order-1">
-          <h4 className="text-2xl md:text-3xl lg:text-[38px] font-semibold">{productTitle}</h4>
-          <p className="text-base md:text-lg lg:text-[20px] w-full max-w-[700px] py-4 md:py-6 mx-auto md:mx-0">
+        <div className="py-4 md:py-8 text-center md:text-left order-2 md:order-1">
+          <h4 className="text-2xl md:text-3xl lg:text-[38px] font-semibold text-white">{productTitle}</h4>
+          <p className="text-base md:text-lg lg:text-[20px] text-white/75 w-full max-w-[700px] py-4 md:py-6 mx-auto md:mx-0 leading-relaxed">
             {productDesription}
           </p>
-          <p className="text-2xl md:text-3xl lg:text-[38px] font-semibold pb-4 md:pb-6">{productPrice}</p>
-          <div className="flex gap-x-5 md:gap-x-8 justify-center md:justify-start">
+          <p className="text-2xl md:text-3xl lg:text-[38px] font-semibold text-white pb-4 md:pb-6">{productPrice}</p>
+          <div className="flex items-center gap-x-4 md:gap-x-6 justify-center md:justify-start">
             <Button btnText={"Explore"} />
-            <div className="border-2 p-3 md:p-3.5 rounded-xl cursor-pointer">
-              <IoBagHandleSharp />
-            </div>
+            <button
+              type="button"
+              aria-label="Add to bag"
+              className="border border-white/70 w-12 h-12 rounded-xl flex items-center justify-center text-white hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <IoBagHandleSharp className="text-xl" />
+            </button>
           </div>
         </div>
         {/* Image */}
-        <div className="w-full flex justify-center order-1 md:order-2">
+        <div className="w-full flex justify-center order-1 md:order-2 -mt-20 md:-mt-28">
           <Images
             imgSrc={productImg}
-            className={"w-full max-w-[280px] aspect-square object-contain mx-auto"}
+            className={"w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-contain mx-auto drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]"}
           />
         </div>
       </div>
@@ -134,7 +142,7 @@ const Banner = () => {
 
   return (
     <>
-      <div className="bg-[url('/src/assets/bg_home.png')] bg-center bg-cover bg-no-repeat py-5">
+      <div className="bg-[url('/src/assets/bg_home.webp')] bg-center bg-cover bg-no-repeat py-5">
         <Container>
 
           {/* ── Hero Text ── */}
@@ -155,46 +163,50 @@ const Banner = () => {
           </div>
 
           {/* Hero Cards  */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-end mb-10 md:mb-20 mt-16 md:mt-28 lg:mt-40 gap-8 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-end mb-12 md:mb-24 mt-16 md:mt-28 lg:mt-36 gap-8 md:gap-6">
 
             {/* Review Card */}
-            <div className="w-full border-2 border-white/10 py-8 md:py-11 px-6 md:px-9 rounded-[35px] md:rounded-[45px] bg-white/5 backdrop-blur-md">
-              <div className="flex items-center gap-x-5 md:gap-x-7 pb-5 md:pb-7">
+            <div className="w-full border border-white/15 py-7 md:py-9 px-6 md:px-8 rounded-[35px] md:rounded-[45px] bg-white/[0.04] backdrop-blur-md">
+              <div className="flex items-center gap-x-5 md:gap-x-6 pb-5">
                 <Images
                   imgSrc={ReveiwOne}
                   className="w-12 h-12 md:w-[58px] md:h-[58px] rounded-full object-cover"
                 />
                 <div>
-                  <p className="text-lg md:text-[22px]">Zila</p>
+                  <p className="text-lg md:text-[22px] text-white">Zila</p>
                   <Images imgSrc={Start} />
                 </div>
               </div>
-              <p className="opacity-75 font-light leading-relaxed text-sm md:text-base">
+              <p className="opacity-75 font-light leading-relaxed text-sm md:text-base text-white">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
                 eiusmod tempor incididunt...
               </p>
             </div>
 
             {/* Calathea Product Card */}
-            <div className="w-full sm:col-span-1 lg:col-start-3">
-              <Blurdiv className={"p-6 md:p-8"}>
+            <div className="w-full sm:col-span-1 lg:col-start-3 mt-20 sm:mt-0">
+              <Blurdiv className={"border border-white/15 bg-white/[0.04] p-6 md:p-8 pt-0"}>
                 <div className="flex flex-col">
-                  <Images
-                    imgSrc={currentHeroProduct.productImg}
-                    className={"w-full max-w-[240px] aspect-square object-contain mx-auto mb-4"}
-                  />
-                  <p className="text-lg md:text-2xl font-light opacity-75">
+                  <div className="w-full flex justify-center -mt-24 md:-mt-28 mb-4">
+                    <Images
+                      imgSrc={currentHeroProduct.productImg}
+                      className={"w-52 h-52 md:w-64 md:h-64 object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]"}
+                    />
+                  </div>
+                  <p className="text-base md:text-xl font-light text-white/75">
                     {currentHeroProduct.productSubtitle}
                   </p>
-                  <p className="opacity-75 text-2xl md:text-[38px] my-3 md:my-5">
-                    {currentHeroProduct.productTitle}
-                  </p>
-                  <div className="flex items-center justify-between pr-3 md:pr-4">
+                  <div className="flex items-center justify-between my-3 md:my-4">
+                    <p className="text-white/85 text-2xl md:text-[34px] font-medium">
+                      {currentHeroProduct.productTitle}
+                    </p>
+                    <FaAngleRight className="text-white/75 text-xl" />
+                  </div>
+                  <div className="mt-1">
                     <Button btnText={"Buy Now"} />
-                    <FaAngleRight />
                   </div>
                   {/* Slide dots */}
-                  <div className="flex gap-2 mt-4 md:mt-5">
+                  <div className="flex justify-center gap-2 mt-5">
                     {heroProducts.map((_, index) => (
                       <button
                         key={index}

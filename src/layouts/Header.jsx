@@ -4,13 +4,20 @@ import Logo from "/src/assets/Logo.png";
 import Container from "../components/Container";
 import { Link } from "react-router-dom";
 import { CiSearch } from "react-icons/ci";
-import { IoBagHandleOutline } from "react-icons/io5";
+import { IoBagHandleOutline, IoPersonOutline } from "react-icons/io5";
 import { BsListNested } from "react-icons/bs";
+import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
+import CartDrawer from "../components/CartDrawer";
+import SearchModal from "../components/SearchModal";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
+  const { cartCount, setIsCartOpen } = useCart();
+  const { user } = useAuth();
 
   // Scroll detect
   useEffect(() => {
@@ -87,12 +94,34 @@ const Header = () => {
 
           {/* Icons */}
           <div className="flex items-center gap-x-6 lg:gap-x-15">
-            <button className="hidden lg:block text-white text-3xl font-bold hover:text-emerald-300 transition-colors">
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              aria-label="Open search"
+              className="hidden lg:block text-white text-3xl font-bold hover:text-emerald-300 transition-colors cursor-pointer"
+            >
               <CiSearch />
             </button>
-            <button className="hidden lg:block text-white text-3xl font-bold hover:text-emerald-300 transition-colors">
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              aria-label="Open cart"
+              className="hidden lg:block relative text-white text-3xl font-bold hover:text-emerald-300 transition-colors cursor-pointer"
+            >
               <IoBagHandleOutline />
+              {cartCount > 0 && (
+                <span className="absolute -top-2 -right-2.5 min-w-[20px] h-[20px] px-1 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
             </button>
+            <Link
+              to={user ? "/account" : "/login"}
+              aria-label={user ? "User Account" : "Login"}
+              className="hidden lg:block text-white text-3xl font-bold hover:text-emerald-300 transition-colors"
+            >
+              <IoPersonOutline />
+            </Link>
 
             {/* Mobile Toggle */}
             <button
@@ -128,7 +157,10 @@ const Header = () => {
             <div className="flex gap-x-10 justify-center mt-6 text-white text-3xl">
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  setIsOpen(false);
+                  setIsSearchOpen(true);
+                }}
                 aria-label="Search"
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
@@ -136,16 +168,34 @@ const Header = () => {
               </button>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  setIsOpen(false);
+                  setIsCartOpen(true);
+                }}
                 aria-label="Bag"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="relative min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
                 <IoBagHandleOutline />
+                {cartCount > 0 && (
+                  <span className="absolute top-0 right-0 min-w-[20px] h-[20px] px-1 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center">
+                    {cartCount}
+                  </span>
+                )}
               </button>
+              <Link
+                to={user ? "/account" : "/login"}
+                onClick={() => setIsOpen(false)}
+                aria-label={user ? "User Account" : "Login"}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center"
+              >
+                <IoPersonOutline />
+              </Link>
             </div>
           </ul>
         </div>
       </Container>
+      <CartDrawer />
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </header>
   );
 };

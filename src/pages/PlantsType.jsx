@@ -1,20 +1,38 @@
-import React from "react";
+import React, { useState, useMemo } from "react";
 import Container from "../components/Container";
 import Images from "../components/Images";
-import PlTree1 from "/src/assets/plTee1.png";
+import PlTree1 from "/src/assets/plTee1.webp";
 import Button from "../components/Button";
 import Product from "../components/Product";
-import PT1 from "/src/assets/tree1.png";
-import PT2 from "/src/assets/tree2.png";
-import PT3 from "/src/assets/pt3.png";
-import PT4 from "/src/assets/pt4.png";
-import PT5 from "/src/assets/pt5.png";
-import PT6 from "/src/assets/pt6.png";
+import { plantTypes } from "../data/products";
+import { useStore } from "../context/StoreContext";
 
 const PlantsType = () => {
+  const { products, allCategories } = useStore();
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedType, setSelectedType] = useState("All");
+  const [priceRange, setPriceRange] = useState("all");
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((item) => {
+      const matchCategory =
+        selectedCategory === "All" || item.category === selectedCategory;
+      const matchType =
+        selectedType === "All" || item.plantType === selectedType;
+
+      let matchPrice = true;
+      if (priceRange === "under-400") matchPrice = item.price < 400;
+      else if (priceRange === "400-600")
+        matchPrice = item.price >= 400 && item.price <= 600;
+      else if (priceRange === "above-600") matchPrice = item.price > 600;
+
+      return matchCategory && matchType && matchPrice;
+    });
+  }, [products, selectedCategory, selectedType, priceRange]);
+
   return (
     <>
-      <Container className={"py-10"}>
+      <Container className={"pt-20 sm:pt-24 pb-10"}>
         <div className="">
           {/* Our Top Selling Heading */}
           <div className="py-10 sm:py-17.5 text-center flex justify-center">
@@ -59,46 +77,79 @@ const PlantsType = () => {
             </div>
             {/* Product Details End */}
 
+            {/* Category, Price & Plant Type Filters */}
+            <div className="mt-12 border-2 border-white/10 p-4 sm:p-6 rounded-3xl bg-white/5 backdrop-blur-[5px] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+              {/* Category Pills */}
+              <div className="flex flex-wrap gap-2.5">
+                {allCategories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-4 py-2 rounded-xl text-sm sm:text-base border transition-colors cursor-pointer ${
+                      selectedCategory === cat
+                        ? "bg-white text-black border-white font-semibold"
+                        : "border-white/25 text-white/80 hover:bg-white/10"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              {/* Price & Plant Type Dropdowns */}
+              <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                <select
+                  value={selectedType}
+                  onChange={(e) => setSelectedType(e.target.value)}
+                  aria-label="Filter by plant type"
+                  className="bg-[#1b2316] text-white border border-white/25 rounded-xl px-4 py-2 text-sm sm:text-base outline-none cursor-pointer"
+                >
+                  {plantTypes.map((type) => (
+                    <option key={type} value={type}>
+                      Type: {type}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={priceRange}
+                  onChange={(e) => setPriceRange(e.target.value)}
+                  aria-label="Filter by price"
+                  className="bg-[#1b2316] text-white border border-white/25 rounded-xl px-4 py-2 text-sm sm:text-base outline-none cursor-pointer"
+                >
+                  <option value="all">Price: All</option>
+                  <option value="under-400">Under Rs. 400</option>
+                  <option value="400-600">Rs. 400 - Rs. 600</option>
+                  <option value="above-600">Above Rs. 600</option>
+                </select>
+              </div>
+            </div>
+
             {/* Top Selling Product Part */}
             <div className="py-20 sm:py-40">
-              <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-between gap-y-32 sm:gap-y-16 gap-x-4">
-                <Product
-                  productImg={PT1}
-                  productTitle={"Calathea plant"}
-                  productDesription={"Lorem ipsum dolor sit amet, consectetur adipiscing elit"}
-                  productPrice={"Rs. 359/-"}
-                />
-                <Product
-                  productImg={PT2}
-                  productTitle={"Calathea plant"}
-                  productDesription={"Lorem ipsum dolor sit amet, consectetur adipiscing elit"}
-                  productPrice={"Rs. 359/-"}
-                />
-                <Product
-                  productImg={PT3}
-                  productTitle={"Calathea plant"}
-                  productDesription={"Lorem ipsum dolor sit amet, consectetur adipiscing elit"}
-                  productPrice={"Rs. 359/-"}
-                />
-                <Product
-                  productImg={PT4}
-                  productTitle={"Calathea plant"}
-                  productDesription={"Lorem ipsum dolor sit amet, consectetur adipiscing elit"}
-                  productPrice={"Rs. 359/-"}
-                />
-                <Product
-                  productImg={PT5}
-                  productTitle={"Calathea plant"}
-                  productDesription={"Lorem ipsum dolor sit amet, consectetur adipiscing elit"}
-                  productPrice={"Rs. 359/-"}
-                />
-                <Product
-                  productImg={PT6}
-                  productTitle={"Calathea plant"}
-                  productDesription={"Lorem ipsum dolor sit amet, consectetur adipiscing elit"}
-                  productPrice={"Rs. 359/-"}
-                />
-              </div>
+              {filteredProducts.length === 0 ? (
+                <div className="text-center py-12 text-white/75">
+                  <p className="text-xl mb-4">No plants match the selected filters.</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory("All");
+                      setSelectedType("All");
+                      setPriceRange("all");
+                    }}
+                    className="border border-white/50 px-6 py-2.5 rounded-xl text-white hover:bg-white/10 cursor-pointer"
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              ) : (
+                <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-between gap-y-32 sm:gap-y-16 gap-x-4">
+                  {filteredProducts.map((item) => (
+                    <Product key={item.id} product={item} />
+                  ))}
+                </div>
+              )}
             </div>
             {/* Top Selling Product Part End */}
           </div>

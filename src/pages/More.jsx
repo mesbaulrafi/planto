@@ -1,7 +1,7 @@
 import React from "react";
 import Container from "../components/Container";
 import Images from "../components/Images";
-import PlTree1 from "/src/assets/plTee1.png";
+import PlTree1 from "/src/assets/plTee1.webp";
 import Button from "../components/Button";
 import Product from "../components/Product";
 import PT1 from "/src/assets/tree1.png";
@@ -79,7 +79,7 @@ const More = () => {
             {/*  Customer Review Heading End */}
             {/* Customer Review Part */}
             <div className="py-5 sm:py-10">
-              <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-between gap-y-32 sm:gap-y-16 gap-x-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
                 <ReviewCard
                 reveiewImg={ReveiwOne}
                   reveiewTitle={"Rohim"}
@@ -118,7 +118,7 @@ const More = () => {
             {/*  Trusted Company  Heading End */}
             {/* Trusted Company  Part */}
             <div className="py-5 sm:py-10">
-              <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-between gap-y-32 sm:gap-y-16 gap-x-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
                 <ReviewCard
                   reveiewTitle={"Rohim"}
                   reveiewText={
