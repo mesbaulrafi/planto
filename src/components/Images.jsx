@@ -1,8 +1,8 @@
 import React from 'react'
 
-const Images = ({ className, imgSrc, alt = "", loading = "lazy" }) => {
+const Images = ({ className, imgSrc, alt = "" }) => {
   return (
-    <img className={`${className}`} src={imgSrc} alt={alt} loading={loading} />
+    <img className={`${className}`} src={imgSrc} alt={alt} />
   )
 }
 
